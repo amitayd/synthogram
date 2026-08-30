@@ -1,7 +1,19 @@
-/*exported  synthogramInit */
-/*globals  window, ga, sgMainController, sgView, sgEventReporter, sgModel, CanvasSource, OscSynth, Sequencer */
+/*exported synthogramInit */
+/*globals window, ga, sgMainController, sgView, sgEventReporter, sgModel, CanvasSource, OscSynth, Sequencer */
 'use strict';
 
+/**
+ * Initializes the Synthogram application.
+ *
+ * Sets up all core components: model state, UI views, audio synthesis engine,
+ * canvas input processing, sequencer, and application controller. Also handles
+ * initialization of social media widgets with a delay to avoid blocking rendering.
+ *
+ * Called once on page load to bootstrap the application.
+ *
+ * @function synthogramInit
+ * @returns {void}
+ */
 function synthogramInit() {
 
   var eventReporter = sgEventReporter(ga);
@@ -27,7 +39,7 @@ function synthogramInit() {
       model.get('isSynthPlaying')
     );
   } catch (ex) {
-    // synth stays null 
+    // synth stays null - Web Audio not supported
   }
   var sequencer = new Sequencer(synth, source,
     model.get('stepsPerSecond'), model.get('currentStep')
@@ -53,14 +65,14 @@ function synthogramInit() {
    
 
   //Twitter
- !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');
+  !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');
 
 
   //Google plus
       (function() {
-        var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
-        po.src = 'https://apis.google.com/js/platform.js';
-        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+       var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+       po.src = 'https://apis.google.com/js/platform.js';
+       var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
       })();
 
   /* jshint ignore:end */
